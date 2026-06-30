@@ -17,8 +17,6 @@ Exposes the OmniStream marketplace as MCP tools that AI assistants (Claude Deskt
 | `get_api` | No | Full API details + all endpoints |
 | `list_endpoints` | No | Endpoint list for one API |
 | `call_api` | Yes (OMNI_KEY) | Proxy-call any API endpoint |
-| `list_streams` | No | Real-time data streams |
-| `get_stream` | No | Stream details + recent samples |
 
 ## Claude Desktop setup
 
@@ -59,4 +57,3 @@ With this MCP server connected, you can ask your AI assistant:
 - "Search OmniStream for CS2 skin price APIs"
 - "Get the endpoints for the skinapi API"
 - "Call skinapi/items-search with q=ak47 and show me the results"
-- "What real-time streams does OmniStream have?"

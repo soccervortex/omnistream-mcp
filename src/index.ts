@@ -11,8 +11,6 @@
  *   get_api         - full API details + all endpoints
  *   list_endpoints  - endpoints for a specific API
  *   call_api        - proxy-call any API endpoint (requires OMNI_KEY)
- *   list_streams    - available real-time data streams
- *   get_stream      - stream details + recent samples
  *
  * Configuration (env vars):
  *   OMNI_KEY         - your Omni API key (required for call_api)
@@ -162,30 +160,6 @@ const TOOLS: Tool[] = [
       required: ["slug", "operation"],
     },
   },
-  {
-    name: "list_streams",
-    description:
-      "List all available real-time data streams on the OmniStream Grid. Returns stream ID, title, category, update interval, and current subscriber count.",
-    inputSchema: {
-      type: "object",
-      properties: {},
-    },
-  },
-  {
-    name: "get_stream",
-    description:
-      "Get details for a specific real-time stream including description, update interval, and the last 5 data samples to understand the payload shape.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        stream_id: {
-          type: "string",
-          description: "The stream ID (e.g. 'stream-id-alpha-774'). Get IDs from list_streams.",
-        },
-      },
-      required: ["stream_id"],
-    },
-  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -261,17 +235,6 @@ async function handleTool(name: string, input: ToolInput): Promise<CallToolResul
           (init as { headers?: Record<string, string> }).headers = { "content-type": "application/json" };
         }
         result = await gw(path, init);
-        break;
-      }
-
-      case "list_streams": {
-        result = await gw("/v1/streams");
-        break;
-      }
-
-      case "get_stream": {
-        const id = input.stream_id as string;
-        result = await gw(`/v1/streams/${encodeURIComponent(id)}`);
         break;
       }
 
