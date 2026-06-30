@@ -1,0 +1,47 @@
+{
+  "name": "omnistream-mcp",
+  "version": "0.1.1",
+  "description": "MCP server for OmniStream. Lets AI assistants discover and call any marketplace API.",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "omnistream",
+    "api",
+    "marketplace",
+    "claude",
+    "ai"
+  ],
+  "homepage": "https://omnistream.skinvaults.online",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soccervortex/omnistream-mcp.git"
+  },
+  "bugs": "https://github.com/soccervortex/omnistream-mcp/issues",
+  "type": "module",
+  "bin": {
+    "omnistream-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "rimraf": "^6.0.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
