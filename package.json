@@ -17,6 +17,7 @@
     "url": "git+https://github.com/soccervortex/omnistream-mcp.git"
   },
   "bugs": "https://github.com/soccervortex/omnistream-mcp/issues",
+  "mcpName": "io.github.soccervortex/omnistream",
   "type": "module",
   "bin": {
     "omnistream-mcp": "dist/index.js"
