@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.soccervortex/omnistream",
+  "description": "An MCP server for discovering and querying the OmniStream marketplace.",
+  "repository": {
+    "url": "https://github.com/soccervortex/omnistream-mcp",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "omnistream-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "description": "Your Omni API key used for authenticated marketplace calls.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true,
+          "name": "OMNI_KEY"
+        },
+        {
+          "description": "Optional gateway base URL override for self-hosted deployments.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false,
+          "name": "OMNI_GATEWAY"
+        }
+      ]
+    }
+  ]
+}
